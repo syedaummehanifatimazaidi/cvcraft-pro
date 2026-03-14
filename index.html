@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVCraft Pro — AI-Powered Resume Builder</title>
+<meta name="description" content="Build stunning, ATS-optimized resumes with AI assistance. Choose from premium templates, get AI-powered content suggestions, and download in PDF or Word format.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ========== CSS VARIABLES ========== */
+  :root {
+    --ink: #0d0d0d;
+    --ink-2: #1a1a2e;
+    --surface: #f8f6f1;
+    --surface-2: #eeeae0;
+    --surface-3: #e0dbd0;
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-dark: #8a6f2e;
+    --teal: #2a6b6b;
+    --teal-light: #3d9b9b;
+    --coral: #c95c3c;
+    --white: #ffffff;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 8px 32px rgba(0,0,0,0.12);
+    --shadow-lg: 0 24px 64px rgba(0,0,0,0.18);
+    --radius: 12px;
+    --radius-lg: 20px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ========== SCROLLBAR ========== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--surface-2); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ========== UTILITIES ========== */
+  .hidden { display: none !important; }
+  .flex { display: flex; }
+  .grid { display: grid; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 8px; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: var(--transition); text-decoration: none;
+    letter-spacing: 0.02em; white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--ink);
+    box-shadow: 0 4px 16px rgba(201,168,76,0.35);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light); transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.45);
+  }
+  .btn-dark { background: var(--ink); color: var(--white); }
+  .btn-dark:hover { background: var(--ink-2); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    border: 2px solid var(--ink); 
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--white); }
+  .btn-teal { background: var(--teal); color: var(--white); }
+  .btn-teal:hover { background: var(--teal-light); transform: translateY(-2px); }
+  .btn-sm { padding: 8px 16px; font-size: 13px; }
+  .btn-lg { padding: 16px 32px; font-size: 16px; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .tag-gold { background: rgba(201,168,76,0.15); color: var(--gold-dark); }
+  .tag-teal { background: rgba(42,107,107,0.12); color: var(--teal); }
+  .tag-coral { background: rgba(201,92,60,0.12); color: var(--coral); }
+
+  /* ========== HEADER / NAV ========== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(248,246,241,0.92); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: var(--transition);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 70px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink);
+  }
+  .logo-mark {
+    width: 36px; height: 36px; background: var(--ink);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .logo-mark::after {
+    content: 'CV'; color: var(--gold); font-size: 12px; font-weight: 900;
+    font-family: 'Playfair Display', serif;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
+  }
+  .logo-text span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 8px; }
+  .nav-link {
+    padding: 8px 16px; border-radius: 8px; text-decoration: none;
+    color: var(--ink); font-size: 14px; font-weight: 500;
+    transition: var(--transition); cursor: pointer; border: none; background: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-link:hover { background: var(--surface-2); }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--ink); border-radius: 2px; transition: var(--transition);
+  }
+
+  /* ========== PAGES ========== */
+  .page { display: none; min-height: 100vh; padding-top: 70px; }
+  .page.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: calc(100vh - 70px);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    max-width: 1280px; margin: 0 auto; padding: 60px 32px;
+    gap: 60px;
+  }
+  .hero-eyebrow { margin-bottom: 20px; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 68px); font-weight: 900; line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .hero-title .accent { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-size: 18px; color: #555; line-height: 1.7; margin-bottom: 40px;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+  .hero-stats { display: flex; gap: 32px; }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700;
+    color: var(--ink);
+  }
+  .stat-label { font-size: 13px; color: #888; font-weight: 500; }
+  .hero-visual {
+    position: relative; display: flex; justify-content: center;
+  }
+  .cv-mockup {
+    width: 100%; max-width: 420px;
+    background: var(--white); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg); overflow: hidden;
+    transform: rotate(2deg); transition: var(--transition);
+    animation: float 4s ease-in-out infinite;
+  }
+  .cv-mockup:hover { transform: rotate(0deg) scale(1.02); }
+  @keyframes float {
+    0%, 100% { transform: rotate(2deg) translateY(0); }
+    50% { transform: rotate(2deg) translateY(-12px); }
+  }
+  .cv-mockup-header {
+    background: var(--ink); padding: 24px; color: var(--white);
+  }
+  .cv-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; }
+  .cv-role { color: var(--gold); font-size: 13px; font-weight: 500; margin-top: 4px; }
+  .cv-mockup-body { padding: 20px; }
+  .cv-section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold-dark); border-bottom: 2px solid var(--gold); 
+    padding-bottom: 4px; margin-bottom: 12px;
+  }
+  .cv-line { height: 8px; background: var(--surface-2); border-radius: 4px; margin-bottom: 8px; }
+  .cv-line-sm { width: 60%; }
+  .cv-line-md { width: 80%; }
+  .floating-card {
+    position: absolute; background: var(--white); border-radius: var(--radius);
+    padding: 14px 18px; box-shadow: var(--shadow-md);
+    animation: floatCard 3s ease-in-out infinite;
+  }
+  .fc-ai { top: -20px; right: -20px; display: flex; align-items: center; gap: 10px; }
+  .fc-ai .icon { font-size: 24px; }
+  .fc-ai .text { font-size: 12px; font-weight: 600; }
+  .fc-ai .sub { font-size: 11px; color: #888; }
+  .fc-down { bottom: 20px; left: -30px; animation-delay: 1s; }
+  .fc-down .text { font-size: 12px; font-weight: 600; }
+  .fc-down .formats { display: flex; gap: 6px; margin-top: 6px; }
+  .format-badge {
+    padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;
+    background: var(--surface-2);
+  }
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ========== SECTIONS ========== */
+  .section { padding: 80px 32px; }
+  .section-inner { max-width: 1280px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700; margin-bottom: 16px;
+  }
+  .section-subtitle { font-size: 17px; color: #666; max-width: 560px; margin: 0 auto; }
+
+  /* ========== TEMPLATES ========== */
+  .templates-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+  }
+  .template-card {
+    background: var(--white); border-radius: var(--radius-lg);
+    overflow: hidden; box-shadow: var(--shadow-sm);
+    transition: var(--transition); cursor: pointer; border: 2px solid transparent;
+  }
+  .template-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+  .template-card.selected { border-color: var(--gold); }
+  .template-preview {
+    height: 280px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .template-preview.classic { background: var(--white); }
+  .template-preview.modern { background: linear-gradient(135deg, #1a1a2e 40%, #f8f6f1 40%); }
+  .template-preview.minimal { background: var(--white); border-left: 4px solid var(--gold); }
+  .template-preview.creative { background: linear-gradient(180deg, #2a6b6b 30%, var(--white) 30%); }
+  .template-preview.executive { background: var(--white); }
+  .template-preview.tech { background: #0d0d0d; }
+  .tp-inner { padding: 20px; flex: 1; }
+  .tp-name-block { margin-bottom: 12px; }
+  .tp-name { font-size: 14px; font-weight: 700; }
+  .tp-role { font-size: 10px; color: #888; }
+  .tp-line { height: 6px; background: var(--surface-2); border-radius: 3px; margin-bottom: 6px; }
+  .tp-line-accent { background: var(--gold); }
+  .template-info { padding: 16px 20px; border-top: 1px solid var(--surface-2); }
+  .template-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .template-desc { font-size: 13px; color: #888; }
+  .template-premium {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--gold); color: var(--ink); padding: 3px 10px;
+    border-radius: 20px; font-size: 11px; font-weight: 700;
+  }
+  .modern .tp-name { color: var(--white); }
+  .modern .tp-role { color: rgba(255,255,255,0.6); }
+  .modern .tp-line { background: rgba(255,255,255,0.2); }
+  .creative .tp-name { color: var(--white); }
+  .creative .tp-role { color: rgba(255,255,255,0.7); }
+  .tech .tp-name { color: var(--gold); }
+  .tech .tp-role { color: rgba(255,255,255,0.5); }
+  .tech .tp-line { background: rgba(255,255,255,0.1); }
+
+  /* ========== FEATURES ========== */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .feature-card {
+    background: var(--white); border-radius: var(--radius-lg); padding: 32px;
+    box-shadow: var(--shadow-sm); transition: var(--transition);
+    border: 1px solid var(--surface-2);
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .feature-icon {
+    width: 56px; height: 56px; border-radius: var(--radius); margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+  }
+  .fi-gold { background: rgba(201,168,76,0.12); }
+  .fi-teal { background: rgba(42,107,107,0.12); }
+  .fi-coral { background: rgba(201,92,60,0.12); }
+  .fi-ink { background: rgba(13,13,13,0.08); }
+  .feature-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .feature-desc { color: #666; font-size: 15px; line-height: 1.6; }
+
+  /* ========== PRICING ========== */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+  .pricing-card {
+    background: var(--white); border-radius: var(--radius-lg); padding: 40px;
+    box-shadow: var(--shadow-sm); position: relative; border: 2px solid var(--surface-2);
+    transition: var(--transition);
+  }
+  .pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .pricing-card.featured {
+    background: var(--ink); color: var(--white); border-color: var(--gold);
+    transform: scale(1.05);
+  }
+  .pricing-card.featured:hover { transform: scale(1.05) translateY(-4px); }
+  .pricing-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--ink); padding: 4px 16px;
+    border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .pricing-plan { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; color: var(--gold); }
+  .pricing-price { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; margin-bottom: 4px; }
+  .pricing-period { font-size: 14px; color: #888; margin-bottom: 24px; }
+  .pricing-card.featured .pricing-period { color: rgba(255,255,255,0.5); }
+  .pricing-features { list-style: none; margin-bottom: 32px; }
+  .pricing-features li { padding: 10px 0; border-bottom: 1px solid var(--surface-2); font-size: 14px; display: flex; align-items: center; gap: 10px; }
+  .pricing-card.featured .pricing-features li { border-color: rgba(255,255,255,0.1); }
+  .pricing-features li::before { content: '✓'; color: var(--gold); font-weight: 700; }
+
+  /* ========== BUILDER APP ========== */
+  .builder-layout {
+    display: grid; grid-template-columns: 360px 1fr; min-height: calc(100vh - 70px);
+  }
+  .builder-sidebar {
+    background: var(--white); border-right: 1px solid var(--surface-2);
+    overflow-y: auto; height: calc(100vh - 70px); position: sticky; top: 70px;
+  }
+  .builder-preview {
+    background: var(--surface-2); padding: 32px; overflow-y: auto;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .sidebar-tabs {
+    display: flex; border-bottom: 2px solid var(--surface-2); padding: 0 20px;
+    overflow-x: auto; gap: 0; position: sticky; top: 0; background: var(--white); z-index: 10;
+  }
+  .sidebar-tab {
+    padding: 16px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.03em;
+    text-transform: uppercase; cursor: pointer; border-bottom: 2px solid transparent;
+    margin-bottom: -2px; transition: var(--transition); white-space: nowrap;
+    color: #888; background: none; border-top: none; border-left: none; border-right: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .sidebar-tab:hover { color: var(--ink); }
+  .sidebar-tab.active { color: var(--gold-dark); border-bottom-color: var(--gold); }
+  .sidebar-panel { padding: 24px; display: none; }
+  .sidebar-panel.active { display: block; }
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; color: #888; margin-bottom: 8px;
+  }
+  .form-input, .form-textarea, .form-select {
+    width: 100%; padding: 10px 14px; border: 2px solid var(--surface-2);
+    border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    color: var(--ink); background: var(--surface); transition: var(--transition);
+    outline: none; resize: vertical;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--gold); background: var(--white);
+  }
+  .form-textarea { min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .section-item {
+    background: var(--surface); border-radius: var(--radius); padding: 16px;
+    margin-bottom: 12px; border: 1px solid var(--surface-2); position: relative;
+  }
+  .section-item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .section-item-title { font-weight: 600; font-size: 14px; }
+  .section-item-sub { font-size: 13px; color: #888; }
+  .item-actions { display: flex; gap: 6px; }
+  .icon-btn {
+    width: 28px; height: 28px; border-radius: 6px; border: none;
+    background: var(--surface-2); cursor: pointer; display: flex; align-items: center;
+    justify-content: center; font-size: 14px; transition: var(--transition); color: var(--ink);
+  }
+  .icon-btn:hover { background: var(--ink); color: var(--white); }
+  .icon-btn.danger:hover { background: var(--coral); color: var(--white); }
+  .add-btn {
+    width: 100%; padding: 12px; border: 2px dashed var(--surface-3); border-radius: 8px;
+    background: none; cursor: pointer; color: #888; font-size: 14px; font-weight: 500;
+    transition: var(--transition); font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .add-btn:hover { border-color: var(--gold); color: var(--gold-dark); background: rgba(201,168,76,0.05); }
+  .ai-suggest-btn {
+    display: flex; align-items: center; gap: 8px; padding: 10px 16px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(42,107,107,0.1));
+    border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; cursor: pointer;
+    font-size: 13px; font-weight: 600; color: var(--gold-dark);
+    width: 100%; justify-content: center; margin-bottom: 16px;
+    transition: var(--transition); font-family: 'DM Sans', sans-serif;
+  }
+  .ai-suggest-btn:hover { background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(42,107,107,0.2)); }
+  .ai-badge { font-size: 16px; }
+
+  /* ========== SKILL TAGS ========== */
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .skill-tag {
+    padding: 5px 12px; background: var(--surface-2); border-radius: 20px;
+    font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px;
+    cursor: pointer; transition: var(--transition);
+  }
+  .skill-tag:hover { background: var(--ink); color: var(--white); }
+  .skill-tag .remove { font-size: 16px; line-height: 1; }
+  .skill-input-row { display: flex; gap: 8px; }
+  .skill-input-row .form-input { flex: 1; }
+  .skill-level { display: flex; gap: 4px; margin-top: 4px; }
+  .skill-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--surface-2); cursor: pointer; transition: var(--transition);
+  }
+  .skill-dot.filled { background: var(--gold); }
+
+  /* ========== CV PREVIEW ========== */
+  .cv-preview-container {
+    width: 210mm; background: var(--white); box-shadow: var(--shadow-lg);
+    border-radius: 4px; min-height: 297mm; overflow: hidden;
+    transform-origin: top center;
+  }
+  .cv-preview-toolbar {
+    background: var(--white); border-radius: var(--radius); padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: var(--shadow-sm); margin-bottom: 24px; width: 100%; max-width: 210mm;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .toolbar-left { display: flex; align-items: center; gap: 12px; }
+  .toolbar-right { display: flex; align-items: center; gap: 8px; }
+  .template-selector { display: flex; gap: 8px; }
+  .ts-option {
+    width: 28px; height: 28px; border-radius: 6px; cursor: pointer;
+    border: 2px solid transparent; transition: var(--transition);
+  }
+  .ts-option:hover, .ts-option.active { border-color: var(--gold); }
+
+  /* ========== LIVE CV TEMPLATES ========== */
+  /* Classic Template */
+  .cv-classic { font-family: 'DM Sans', sans-serif; padding: 48px; }
+  .cv-classic .cv-header { text-align: center; border-bottom: 3px solid var(--ink); padding-bottom: 24px; margin-bottom: 28px; }
+  .cv-classic .cv-full-name { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; letter-spacing: 0.02em; }
+  .cv-classic .cv-contact { margin-top: 8px; font-size: 13px; color: #666; }
+  .cv-classic .cv-section { margin-bottom: 28px; }
+  .cv-classic .cv-section-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1.5px solid #ccc; padding-bottom: 6px; margin-bottom: 14px; }
+  .cv-classic .cv-item { margin-bottom: 18px; }
+  .cv-classic .cv-item-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .cv-classic .cv-item-title { font-weight: 700; font-size: 15px; }
+  .cv-classic .cv-item-date { font-size: 13px; color: #888; }
+  .cv-classic .cv-item-sub { font-size: 14px; color: #555; font-style: italic; margin-bottom: 6px; }
+  .cv-classic .cv-item-desc { font-size: 13px; color: #444; line-height: 1.6; }
+  .cv-classic .cv-skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cv-classic .cv-skill-chip { background: var(--surface-2); padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+
+  /* Modern Template */
+  .cv-modern { font-family: 'DM Sans', sans-serif; display: grid; grid-template-columns: 220px 1fr; min-height: 297mm; }
+  .cv-modern .cv-sidebar-col { background: var(--ink); color: var(--white); padding: 36px 24px; }
+  .cv-modern .cv-main-col { padding: 36px 32px; }
+  .cv-modern .cv-full-name { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+  .cv-modern .cv-title { color: var(--gold); font-size: 13px; font-weight: 500; margin-bottom: 24px; }
+  .cv-modern .cv-section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; margin-top: 24px; }
+  .cv-modern .cv-section-title:first-child { margin-top: 0; }
+  .cv-modern .cv-contact-item { font-size: 12px; color: rgba(255,255,255,0.7); margin-bottom: 6px; word-break: break-all; }
+  .cv-modern .cv-skill-bar { margin-bottom: 10px; }
+  .cv-modern .cv-skill-name { font-size: 12px; color: rgba(255,255,255,0.85); margin-bottom: 4px; }
+  .cv-modern .cv-skill-track { height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; }
+  .cv-modern .cv-skill-fill { height: 100%; background: var(--gold); border-radius: 2px; }
+  .cv-modern .main-section { margin-bottom: 24px; }
+  .cv-modern .main-section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dark); border-bottom: 2px solid var(--gold); padding-bottom: 6px; margin-bottom: 14px; }
+  .cv-modern .cv-item { margin-bottom: 16px; }
+  .cv-modern .cv-item-header { display: flex; justify-content: space-between; }
+  .cv-modern .cv-item-title { font-weight: 700; font-size: 14px; }
+  .cv-modern .cv-item-date { font-size: 12px; color: #888; }
+  .cv-modern .cv-item-sub { font-size: 13px; color: var(--teal); margin-bottom: 4px; }
+  .cv-modern .cv-item-desc { font-size: 12px; color: #555; line-height: 1.6; }
+
+  /* AI Panel */
+  .ai-panel {
+    position: fixed; right: 0; top: 70px; width: 380px; height: calc(100vh - 70px);
+    background: var(--white); border-left: 1px solid var(--surface-2);
+    z-index: 200; transform: translateX(100%); transition: var(--transition);
+    overflow-y: auto; padding: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+  .ai-panel.open { transform: translateX(0); }
+  .ai-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .ai-panel-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+  .ai-response {
+    background: linear-gradient(135deg, var(--surface), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.2); border-radius: var(--radius);
+    padding: 16px; font-size: 14px; line-height: 1.7; color: #333;
+    margin-bottom: 16px; white-space: pre-wrap;
+  }
+  .ai-typing { display: flex; gap: 6px; align-items: center; padding: 16px; }
+  .ai-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; animation: typing 1.2s infinite; }
+  .ai-dot:nth-child(2) { animation-delay: 0.2s; }
+  .ai-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing { 0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; } 40% { transform: scale(1.2); opacity: 1; } }
+  .ai-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .ai-option-btn {
+    padding: 10px 16px; border: 1px solid var(--surface-2); border-radius: 8px;
+    background: var(--surface); cursor: pointer; font-size: 13px; font-weight: 500;
+    text-align: left; transition: var(--transition); font-family: 'DM Sans', sans-serif; color: var(--ink);
+  }
+  .ai-option-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+
+  /* ========== MODAL ========== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px); padding: 20px;
+  }
+  .modal {
+    background: var(--white); border-radius: var(--radius-lg); padding: 40px;
+    max-width: 480px; width: 100%; box-shadow: var(--shadow-lg);
+    animation: modalIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    max-height: 90vh; overflow-y: auto;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .modal-sub { color: #888; font-size: 14px; margin-bottom: 28px; }
+  .modal-footer { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+  .modal-link { color: var(--gold-dark); font-size: 14px; cursor: pointer; font-weight: 500; }
+  .modal-link:hover { text-decoration: underline; }
+  .modal-close-btn {
+    position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+    border-radius: 50%; border: none; background: var(--surface-2); cursor: pointer;
+    font-size: 18px; display: flex; align-items: center; justify-content: center;
+    transition: var(--transition);
+  }
+  .modal-close-btn:hover { background: var(--ink); color: var(--white); }
+
+  /* ========== PAYMENT MODAL ========== */
+  .payment-tabs { display: flex; gap: 0; border: 2px solid var(--surface-2); border-radius: 10px; margin-bottom: 24px; overflow: hidden; }
+  .payment-tab {
+    flex: 1; padding: 10px; text-align: center; cursor: pointer; font-size: 13px;
+    font-weight: 600; transition: var(--transition); background: none; border: none;
+    font-family: 'DM Sans', sans-serif; color: #888;
+  }
+  .payment-tab.active { background: var(--ink); color: var(--white); }
+  .payment-panel { display: none; }
+  .payment-panel.active { display: block; }
+  .card-visual {
+    background: linear-gradient(135deg, var(--ink-2), var(--teal));
+    border-radius: 14px; padding: 24px; color: var(--white); margin-bottom: 20px;
+  }
+  .card-number { font-family: 'DM Mono', monospace; font-size: 18px; letter-spacing: 0.1em; margin: 16px 0 8px; }
+  .card-row { display: flex; justify-content: space-between; font-size: 12px; opacity: 0.7; }
+
+  /* ========== DASHBOARD ========== */
+  .dashboard-grid { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 70px); }
+  .dash-sidebar {
+    background: var(--white); border-right: 1px solid var(--surface-2); padding: 32px 20px;
+  }
+  .dash-user { text-align: center; margin-bottom: 32px; }
+  .dash-avatar {
+    width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--teal));
+    margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif;
+  }
+  .dash-name { font-weight: 700; font-size: 16px; }
+  .dash-plan { font-size: 12px; color: #888; }
+  .dash-nav { display: flex; flex-direction: column; gap: 4px; }
+  .dash-nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;
+    transition: var(--transition); color: #666; border: none; background: none;
+    font-family: 'DM Sans', sans-serif; width: 100%; text-align: left;
+  }
+  .dash-nav-item:hover { background: var(--surface-2); color: var(--ink); }
+  .dash-nav-item.active { background: rgba(201,168,76,0.12); color: var(--gold-dark); }
+  .dash-nav-item .icon { font-size: 18px; }
+  .dash-main { padding: 40px; }
+  .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+  .dash-title { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; }
+  .cv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  .cv-card {
+    background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+    box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--surface-2);
+  }
+  .cv-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .cv-card-preview { height: 160px; background: var(--surface-2); position: relative; overflow: hidden; padding: 16px; }
+  .cv-card-body { padding: 16px; }
+  .cv-card-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .cv-card-meta { font-size: 12px; color: #888; display: flex; align-items: center; justify-content: space-between; }
+  .cv-card-actions { display: flex; gap: 6px; margin-top: 12px; }
+  .new-cv-card {
+    background: var(--white); border-radius: var(--radius-lg);
+    border: 2px dashed var(--surface-3); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px; min-height: 200px;
+    cursor: pointer; transition: var(--transition); color: #888;
+  }
+  .new-cv-card:hover { border-color: var(--gold); color: var(--gold-dark); background: rgba(201,168,76,0.03); }
+  .new-cv-card .plus { font-size: 40px; font-weight: 300; }
+
+  /* ========== TOAST ========== */
+  .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+  .toast {
+    background: var(--ink); color: var(--white); padding: 14px 20px; border-radius: 10px;
+    font-size: 14px; font-weight: 500; box-shadow: var(--shadow-lg);
+    animation: toastIn 0.3s ease; display: flex; align-items: center; gap: 10px;
+    min-width: 280px;
+  }
+  .toast.success { background: var(--teal); }
+  .toast.error { background: var(--coral); }
+  @keyframes toastIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+
+  /* ========== FOOTER ========== */
+  .footer { background: var(--ink); color: var(--white); padding: 64px 32px 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1280px; margin: 0 auto 48px; }
+  .footer-brand .logo { margin-bottom: 16px; color: var(--white); }
+  .footer-brand .logo-mark { background: var(--gold); }
+  .footer-brand .logo-mark::after { color: var(--ink); }
+  .footer-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 280px; }
+  .footer-col-title { font-weight: 700; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: var(--transition); }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; max-width: 1280px; margin: 0 auto; }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+  /* ========== COLOR PICKER ========== */
+  .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .color-swatch {
+    width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+    border: 3px solid transparent; transition: var(--transition);
+  }
+  .color-swatch:hover, .color-swatch.active { border-color: var(--ink); transform: scale(1.15); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1100px) {
+    .builder-layout { grid-template-columns: 1fr; }
+    .builder-sidebar { height: auto; position: static; }
+    .builder-preview { display: none; }
+    .cv-preview-container { width: 100%; max-width: 600px; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .dash-sidebar { display: none; }
+  }
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 40px 20px; gap: 40px; text-align: center; }
+    .hero-subtitle { margin: 0 auto 40px; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { display: none; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .section { padding: 60px 20px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .cv-modern { grid-template-columns: 1fr; }
+    .pricing-card.featured { transform: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .hero-actions { flex-direction: column; }
+    .btn-lg { width: 100%; justify-content: center; }
+  }
+
+  /* ========== MISC ========== */
+  .divider { height: 1px; background: var(--surface-2); margin: 24px 0; }
+  .text-gold { color: var(--gold-dark); }
+  .text-center { text-align: center; }
+  .mt-4 { margin-top: 16px; }
+  .mb-4 { margin-bottom: 16px; }
+  .progress-bar { height: 4px; background: var(--surface-2); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width 0.5s ease; }
+  .section-alt { background: var(--surface-2); }
+  .badge-new {
+    display: inline-block; background: var(--coral); color: var(--white);
+    font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+    margin-left: 6px; vertical-align: middle;
+  }
+  .input-with-ai { position: relative; }
+  .input-ai-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: var(--gold); border: none; border-radius: 6px; padding: 4px 10px;
+    font-size: 11px; font-weight: 700; cursor: pointer; color: var(--ink);
+    font-family: 'DM Sans', sans-serif; transition: var(--transition);
+  }
+  .input-ai-btn:hover { background: var(--gold-light); }
+  .textarea-with-ai { position: relative; }
+  .textarea-ai-btn {
+    position: absolute; bottom: 10px; right: 10px;
+    background: var(--gold); border: none; border-radius: 6px; padding: 5px 12px;
+    font-size: 11px; font-weight: 700; cursor: pointer; color: var(--ink);
+    font-family: 'DM Sans', sans-serif; transition: var(--transition);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .textarea-ai-btn:hover { background: var(--gold-light); }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="showPage('home')">
+      <div class="logo-mark"></div>
+      <span class="logo-text">CV<span>Craft</span> Pro</span>
+    </a>
+    <div class="nav-links">
+      <button class="nav-link" onclick="showPage('home')">Home</button>
+      <button class="nav-link" onclick="showPage('templates')">Templates</button>
+      <button class="nav-link" onclick="showPage('pricing')">Pricing</button>
+      <button class="nav-link" onclick="showPage('builder')">Builder</button>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-outline btn-sm" onclick="showModal('loginModal')">Sign In</button>
+      <button class="btn btn-primary btn-sm" onclick="showModal('signupModal')">Get Started</button>
+    </div>
+    <button class="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="tag tag-gold">✨ AI-Powered Resume Builder</span>
+        <span class="badge-new">NEW</span>
+      </div>
+      <h1 class="hero-title">
+        Build a CV That<br>Gets You <span class="accent">Hired</span>
+      </h1>
+      <p class="hero-subtitle">
+        Professional resume builder with AI-powered content suggestions, 30+ premium templates, and one-click PDF/Word exports. Stand out from the crowd.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="showPage('builder')">🚀 Build My CV — Free</button>
+        <button class="btn btn-outline btn-lg" onclick="showPage('templates')">Browse Templates</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">50K+</div>
+          <div class="stat-label">CVs Created</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Templates</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">94%</div>
+          <div class="stat-label">Success Rate</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cv-mockup">
+        <div class="cv-mockup-header">
+          <div class="cv-name">Alexandra Chen</div>
+          <div class="cv-role">Senior Product Designer</div>
+        </div>
+        <div class="cv-mockup-body">
+          <div class="cv-section-label">Experience</div>
+          <div class="cv-line cv-line-md"></div>
+          <div class="cv-line cv-line-sm"></div>
+          <div class="cv-line" style="width:90%"></div>
+          <br>
+          <div class="cv-section-label">Education</div>
+          <div class="cv-line cv-line-md"></div>
+          <div class="cv-line cv-line-sm"></div>
+          <br>
+          <div class="cv-section-label">Skills</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            <span style="background:#f0e8d0;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:600;">Figma</span>
+            <span style="background:#f0e8d0;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:600;">UX Research</span>
+            <span style="background:#f0e8d0;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:600;">Prototyping</span>
+          </div>
+        </div>
+      </div>
+      <div class="floating-card fc-ai">
+        <div class="icon">🤖</div>
+        <div>
+          <div class="text">AI Suggestion</div>
+          <div class="sub">Optimizing your summary...</div>
+        </div>
+      </div>
+      <div class="floating-card fc-down">
+        <div class="text">📄 Export Ready</div>
+        <div class="formats">
+          <span class="format-badge">PDF</span>
+          <span class="format-badge">DOCX</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-alt">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="tag tag-teal" style="margin-bottom:16px;">Everything You Need</div>
+        <h2 class="section-title">Built for the Modern Job Seeker</h2>
+        <p class="section-subtitle">From AI-powered suggestions to ATS optimization, we've got every feature you need to land your dream job.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon fi-gold">🤖</div>
+          <h3 class="feature-title">AI Content Generation</h3>
+          <p class="feature-desc">GPT-powered suggestions for your summary, experience bullets, and skills. Get professional-sounding content in seconds.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-teal">🎨</div>
+          <h3 class="feature-title">30+ Premium Templates</h3>
+          <p class="feature-desc">Designed by professional recruiters. Choose from classic, modern, creative, and industry-specific templates.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-coral">⚡</div>
+          <h3 class="feature-title">Live Preview</h3>
+          <p class="feature-desc">See your CV update in real-time as you type. What you see is exactly what you get when you download.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-ink">📄</div>
+          <h3 class="feature-title">PDF & Word Export</h3>
+          <p class="feature-desc">Download your CV in PDF or Word format with a single click. ATS-friendly formatting guaranteed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-gold">✍️</div>
+          <h3 class="feature-title">Cover Letter Generator</h3>
+          <p class="feature-desc">Auto-generate tailored cover letters for any job posting. Just paste the job description and let AI do the rest.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-teal">☁️</div>
+          <h3 class="feature-title">Cloud Storage</h3>
+          <p class="feature-desc">Save multiple CV versions for different roles. Access and edit from anywhere, anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Template Showcase -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">Templates That Get Noticed</h2>
+        <p class="section-subtitle">Every template is ATS-optimized and designed to impress hiring managers.</p>
+      </div>
+      <div class="templates-grid">
+        <div class="template-card" onclick="selectTemplate('classic'); showPage('builder')">
+          <div class="template-preview classic">
+            <div class="tp-inner">
+              <div class="tp-name-block">
+                <div class="tp-name">John Smith</div>
+                <div class="tp-role">Software Engineer</div>
+              </div>
+              <div class="tp-line tp-line-accent" style="width:60px;height:2px;margin-bottom:12px;"></div>
+              <div class="tp-line" style="width:100%"></div>
+              <div class="tp-line" style="width:85%"></div>
+              <div class="tp-line" style="width:70%"></div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div class="template-name">Classic</div>
+            <div class="template-desc">Timeless, professional, ATS-ready</div>
+          </div>
+        </div>
+        <div class="template-card" onclick="selectTemplate('modern'); showPage('builder')">
+          <div class="template-preview modern">
+            <div style="padding:20px;color:white;">
+              <div class="tp-name" style="color:white;">Sarah Johnson</div>
+              <div style="color:var(--gold);font-size:11px;margin-bottom:12px;">Marketing Director</div>
+              <div class="tp-line" style="background:rgba(255,255,255,0.2);width:80%"></div>
+              <div class="tp-line" style="background:rgba(255,255,255,0.2);width:60%"></div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div class="template-name">Modern</div>
+            <div class="template-desc">Bold sidebar, contemporary design</div>
+          </div>
+        </div>
+        <div class="template-card" onclick="showModal('upgradeModal')">
+          <div class="template-preview creative">
+            <span class="template-premium">PRO</span>
+            <div style="padding:20px;color:white;">
+              <div class="tp-name" style="color:white;font-size:16px;">Alex Rivera</div>
+              <div style="color:rgba(255,255,255,0.7);font-size:11px;margin-bottom:12px;">Creative Director</div>
+              <div class="tp-line" style="background:rgba(255,255,255,0.2);width:90%"></div>
+              <div class="tp-line" style="background:rgba(255,255,255,0.2);width:70%"></div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div class="template-name">Creative <span class="tag tag-gold" style="font-size:10px;padding:2px 8px;">PRO</span></div>
+            <div class="template-desc">Stand out with vibrant design</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <button class="btn btn-dark" onclick="showPage('templates')">View All 30+ Templates →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section" style="background:var(--ink);color:var(--white);padding:80px 32px;">
+    <div class="section-inner text-center">
+      <div class="tag tag-gold" style="margin-bottom:20px;">Limited Time Offer</div>
+      <h2 class="section-title" style="color:var(--white);">Start Building Your Dream CV Today</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,0.7);max-width:500px;margin:0 auto 40px;line-height:1.7;">
+        Join 50,000+ professionals who landed their dream jobs using CVCraft Pro.
+      </p>
+      <button class="btn btn-primary btn-lg" onclick="showPage('builder')">🚀 Create My CV — It's Free</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========== TEMPLATES PAGE ========== -->
+<div id="templates" class="page">
+  <section class="section" style="padding-top:80px;">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="tag tag-gold" style="margin-bottom:16px;">30+ Designs</span>
+        <h1 class="section-title">Professional CV Templates</h1>
+        <p class="section-subtitle">ATS-optimized templates designed to get you interviews. Filter by style and industry.</p>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;">
+        <button class="btn btn-dark btn-sm">All Templates</button>
+        <button class="btn btn-outline btn-sm">Classic</button>
+        <button class="btn btn-outline btn-sm">Modern</button>
+        <button class="btn btn-outline btn-sm">Creative</button>
+        <button class="btn btn-outline btn-sm">Tech</button>
+        <button class="btn btn-outline btn-sm">Executive</button>
+      </div>
+      <div class="templates-grid" id="allTemplates">
+        <!-- Templates injected via JS -->
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== PRICING PAGE ========== -->
+<div id="pricing" class="page">
+  <section class="section" style="padding-top:80px;">
+    <div class="section-inner">
+      <div class="section-header">
+        <h1 class="section-title">Simple, Transparent Pricing</h1>
+        <p class="section-subtitle">Start free. Upgrade when you need more power.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-plan">Free</div>
+          <div class="pricing-price">$0</div>
+          <div class="pricing-period">forever</div>
+          <ul class="pricing-features">
+            <li>3 CV templates</li>
+            <li>PDF export</li>
+            <li>Basic AI suggestions</li>
+            <li>1 saved CV</li>
+            <li>Standard support</li>
+          </ul>
+          <button class="btn btn-dark" style="width:100%" onclick="showPage('builder')">Get Started Free</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-badge">⭐ Most Popular</div>
+          <div class="pricing-plan" style="color:var(--gold);">Pro</div>
+          <div class="pricing-price">$9</div>
+          <div class="pricing-period">per month, billed monthly</div>
+          <ul class="pricing-features" style="color:rgba(255,255,255,0.85);">
+            <li>30+ premium templates</li>
+            <li>PDF + Word export</li>
+            <li>Unlimited AI suggestions</li>
+            <li>Unlimited saved CVs</li>
+            <li>Cover letter generator</li>
+            <li>ATS score checker</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn-primary" style="width:100%" onclick="showModal('paymentModal')">Upgrade to Pro</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-plan">Team</div>
+          <div class="pricing-price">$29</div>
+          <div class="pricing-period">per month, up to 10 users</div>
+          <ul class="pricing-features">
+            <li>Everything in Pro</li>
+            <li>Team management</li>
+            <li>Branded templates</li>
+            <li>Analytics dashboard</li>
+            <li>Dedicated support</li>
+            <li>API access</li>
+          </ul>
+          <button class="btn btn-dark" style="width:100%" onclick="showModal('paymentModal')">Get Team Plan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== BUILDER PAGE ========== -->
+<div id="builder" class="page">
+  <div class="builder-layout">
+
+    <!-- Sidebar -->
+    <div class="builder-sidebar">
+      <div class="sidebar-tabs" id="sidebarTabs">
+        <button class="sidebar-tab active" onclick="switchTab('personal')">Personal</button>
+        <button class="sidebar-tab" onclick="switchTab('summary')">Summary</button>
+        <button class="sidebar-tab" onclick="switchTab('experience')">Work</button>
+        <button class="sidebar-tab" onclick="switchTab('education')">Edu</button>
+        <button class="sidebar-tab" onclick="switchTab('skills')">Skills</button>
+        <button class="sidebar-tab" onclick="switchTab('more')">More</button>
+      </div>
+
+      <!-- Personal Panel -->
+      <div class="sidebar-panel active" id="panel-personal">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" id="fullName" placeholder="John Smith" oninput="updatePreview()" value="Alexandra Chen">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Job Title</label>
+          <input class="form-input" id="jobTitle" placeholder="Software Engineer" oninput="updatePreview()" value="Senior Product Designer">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" id="email" placeholder="john@email.com" oninput="updatePreview()" value="alex.chen@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input class="form-input" id="phone" placeholder="+1 234 567 8900" oninput="updatePreview()" value="+1 (555) 123-4567">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input class="form-input" id="city" placeholder="New York" oninput="updatePreview()" value="San Francisco">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <input class="form-input" id="country" placeholder="USA" oninput="updatePreview()" value="USA">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">LinkedIn URL</label>
+          <input class="form-input" id="linkedin" placeholder="linkedin.com/in/yourname" oninput="updatePreview()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Website / Portfolio</label>
+          <input class="form-input" id="website" placeholder="yourportfolio.com" oninput="updatePreview()">
+        </div>
+        <div class="divider"></div>
+        <div class="form-group">
+          <label class="form-label">Accent Color</label>
+          <div class="color-swatches">
+            <div class="color-swatch active" style="background:#c9a84c" onclick="setAccentColor('#c9a84c')" title="Gold"></div>
+            <div class="color-swatch" style="background:#2a6b6b" onclick="setAccentColor('#2a6b6b')" title="Teal"></div>
+            <div class="color-swatch" style="background:#c95c3c" onclick="setAccentColor('#c95c3c')" title="Coral"></div>
+            <div class="color-swatch" style="background:#3b5998" onclick="setAccentColor('#3b5998')" title="Navy"></div>
+            <div class="color-swatch" style="background:#4a4a4a" onclick="setAccentColor('#4a4a4a')" title="Charcoal"></div>
+            <div class="color-swatch" style="background:#7b4ea0" onclick="setAccentColor('#7b4ea0')" title="Purple"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Font Style</label>
+          <select class="form-select" id="fontStyle" onchange="updatePreview()">
+            <option value="DM Sans">DM Sans (Modern)</option>
+            <option value="Playfair Display">Playfair (Classic)</option>
+            <option value="DM Mono">DM Mono (Technical)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Summary Panel -->
+      <div class="sidebar-panel" id="panel-summary">
+        <button class="ai-suggest-btn" onclick="openAIPanel('summary')">
+          <span class="ai-badge">✨</span> Generate AI Professional Summary
+        </button>
+        <div class="form-group">
+          <label class="form-label">Professional Summary</label>
+          <div class="textarea-with-ai">
+            <textarea class="form-textarea" id="summary" rows="6" placeholder="Write a compelling 3-4 sentence professional summary..." oninput="updatePreview()">Results-driven Senior Product Designer with 8+ years of experience creating intuitive digital experiences for Fortune 500 companies. Expert in user research, interaction design, and cross-functional collaboration. Passionate about solving complex problems through human-centered design principles.</textarea>
+            <button class="textarea-ai-btn" onclick="openAIPanel('summary')">✨ AI</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience Panel -->
+      <div class="sidebar-panel" id="panel-experience">
+        <button class="ai-suggest-btn" onclick="openAIPanel('experience')">
+          <span class="ai-badge">✨</span> AI-Enhance My Experience
+        </button>
+        <div id="experienceList">
+          <!-- Experience items injected by JS -->
+        </div>
+        <button class="add-btn" onclick="addExperience()">＋ Add Work Experience</button>
+      </div>
+
+      <!-- Education Panel -->
+      <div class="sidebar-panel" id="panel-education">
+        <div id="educationList"></div>
+        <button class="add-btn" onclick="addEducation()">＋ Add Education</button>
+      </div>
+
+      <!-- Skills Panel -->
+      <div class="sidebar-panel" id="panel-skills">
+        <button class="ai-suggest-btn" onclick="openAIPanel('skills')">
+          <span class="ai-badge">✨</span> AI Suggest Skills for My Role
+        </button>
+        <div class="form-group">
+          <label class="form-label">Your Skills</label>
+          <div class="skill-tags" id="skillTags"></div>
+          <div class="skill-input-row">
+            <input class="form-input" id="skillInput" placeholder="Add a skill..." onkeypress="handleSkillKeypress(event)">
+            <button class="btn btn-primary btn-sm" onclick="addSkill()">Add</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="form-group">
+          <label class="form-label">Languages</label>
+          <div id="languageList"></div>
+          <button class="add-btn btn-sm" onclick="addLanguage()" style="margin-top:8px;">＋ Add Language</button>
+        </div>
+      </div>
+
+      <!-- More Panel -->
+      <div class="sidebar-panel" id="panel-more">
+        <div class="form-group">
+          <label class="form-label" style="color:var(--gold-dark);font-size:14px;margin-bottom:16px;">Additional Sections</label>
+          <div id="projectsList">
+            <label class="form-label">Projects</label>
+          </div>
+          <button class="add-btn" onclick="addProject()" style="margin-bottom:20px;">＋ Add Project</button>
+          <div class="divider"></div>
+          <label class="form-label">Certifications</label>
+          <div id="certsList"></div>
+          <button class="add-btn" onclick="addCert()">＋ Add Certification</button>
+          <div class="divider"></div>
+          <div class="form-group">
+            <label class="form-label">Hobbies & Interests</label>
+            <input class="form-input" id="hobbies" placeholder="Reading, Photography, Open Source..." oninput="updatePreview()">
+          </div>
+        </div>
+        <div class="divider"></div>
+        <button class="btn btn-primary" style="width:100%;margin-bottom:8px;" onclick="downloadPDF()">📄 Download PDF</button>
+        <button class="btn btn-dark" style="width:100%;margin-bottom:8px;" onclick="downloadWord()">📝 Download Word</button>
+        <button class="btn btn-outline" style="width:100%" onclick="saveCV()">💾 Save CV</button>
+      </div>
+
+    </div>
+
+    <!-- Preview -->
+    <div class="builder-preview">
+      <div class="cv-preview-toolbar">
+        <div class="toolbar-left">
+          <span style="font-size:13px;font-weight:600;color:#888;">Template:</span>
+          <div class="template-selector">
+            <div class="ts-option active" style="background:var(--ink)" title="Classic" onclick="selectTemplate('classic')"></div>
+            <div class="ts-option" style="background:linear-gradient(135deg,#1a1a2e,var(--teal))" title="Modern" onclick="selectTemplate('modern')"></div>
+            <div class="ts-option" style="background:var(--coral)" title="Creative (PRO)" onclick="showModal('upgradeModal')"></div>
+            <div class="ts-option" style="background:#0d0d0d;border:1px solid var(--gold)" title="Tech (PRO)" onclick="showModal('upgradeModal')"></div>
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-sm btn-outline" onclick="openAIPanel('general')">✨ AI Help</button>
+          <button class="btn btn-sm btn-teal" onclick="downloadPDF()">⬇ PDF</button>
+          <button class="btn btn-sm btn-dark" onclick="downloadWord()">⬇ Word</button>
+        </div>
+      </div>
+      <div class="cv-preview-container" id="cvPreview">
+        <!-- CV rendered here -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== DASHBOARD PAGE ========== -->
+<div id="dashboard" class="page">
+  <div class="dashboard-grid">
+    <div class="dash-sidebar">
+      <div class="dash-user">
+        <div class="dash-avatar" id="dashAvatar">A</div>
+        <div class="dash-name" id="dashName">Guest User</div>
+        <div class="dash-plan"><span class="tag tag-gold" style="margin-top:6px;">Free Plan</span></div>
+      </div>
+      <nav class="dash-nav">
+        <button class="dash-nav-item active">
+          <span class="icon">📄</span> My CVs
+        </button>
+        <button class="dash-nav-item">
+          <span class="icon">✨</span> AI Tools
+        </button>
+        <button class="dash-nav-item">
+          <span class="icon">📊</span> Analytics
+        </button>
+        <button class="dash-nav-item" onclick="showModal('upgradeModal')">
+          <span class="icon">⭐</span> Upgrade to Pro
+        </button>
+        <div class="divider"></div>
+        <button class="dash-nav-item">
+          <span class="icon">⚙️</span> Settings
+        </button>
+        <button class="dash-nav-item" onclick="logout()">
+          <span class="icon">🚪</span> Sign Out
+        </button>
+      </nav>
+    </div>
+    <div class="dash-main">
+      <div class="dash-header">
+        <h1 class="dash-title">My CVs</h1>
+        <button class="btn btn-primary" onclick="showPage('builder')">＋ New CV</button>
+      </div>
+      <div class="cv-cards">
+        <div class="cv-card">
+          <div class="cv-card-preview" style="background:linear-gradient(135deg,var(--ink),var(--teal));">
+            <div style="color:white;font-size:12px;font-weight:700;">Alexandra Chen</div>
+            <div style="color:var(--gold);font-size:10px;">Senior Product Designer</div>
+          </div>
+          <div class="cv-card-body">
+            <div class="cv-card-name">Product Designer CV</div>
+            <div class="cv-card-meta">
+              <span>Modern Template</span>
+              <span>Updated 2h ago</span>
+            </div>
+            <div class="cv-card-actions">
+              <button class="btn btn-sm btn-primary" onclick="showPage('builder')">Edit</button>
+              <button class="btn btn-sm btn-outline" onclick="downloadPDF()">PDF</button>
+            </div>
+          </div>
+        </div>
+        <div class="new-cv-card" onclick="showPage('builder')">
+          <div class="plus">+</div>
+          <div style="font-size:14px;font-weight:600;">Create New CV</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== AI PANEL ========== -->
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-header">
+    <h3 class="ai-panel-title">✨ AI Assistant</h3>
+    <button class="icon-btn" onclick="closeAIPanel()">✕</button>
+  </div>
+  <div id="aiOptions" class="ai-options"></div>
+  <div id="aiContent"></div>
+  <div id="aiTyping" class="ai-typing hidden">
+    <div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div>
+    <span style="font-size:13px;color:#888;margin-left:8px;">AI is writing...</span>
+  </div>
+</div>
+
+<!-- ========== MODALS ========== -->
+
+<!-- Login Modal -->
+<div class="modal-overlay hidden" id="loginModal" onclick="closeModalOnBg(event,'loginModal')">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close-btn" onclick="closeModal('loginModal')">✕</button>
+    <h2 class="modal-title">Welcome Back</h2>
+    <p class="modal-sub">Sign in to access your CVs and continue building.</p>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" type="email" id="loginEmail" placeholder="you@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" id="loginPassword" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleLogin()">Sign In →</button>
+    <div class="modal-footer">
+      <span class="modal-link">Forgot password?</span>
+      <span style="font-size:14px;color:#888;">Don't have an account? <span class="modal-link" onclick="switchModal('loginModal','signupModal')">Sign up free</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- Signup Modal -->
+<div class="modal-overlay hidden" id="signupModal" onclick="closeModalOnBg(event,'signupModal')">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close-btn" onclick="closeModal('signupModal')">✕</button>
+    <h2 class="modal-title">Create Account</h2>
+    <p class="modal-sub">Join 50,000+ professionals building better CVs.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <input class="form-input" id="signupFirst" placeholder="John">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <input class="form-input" id="signupLast" placeholder="Smith">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" type="email" id="signupEmail" placeholder="you@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" id="signupPassword" placeholder="Min 8 characters">
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleSignup()">Create Free Account →</button>
+    <div class="modal-footer">
+      <span style="font-size:13px;color:#aaa;">By signing up you agree to our Terms & Privacy Policy</span>
+      <span style="font-size:14px;color:#888;">Already have an account? <span class="modal-link" onclick="switchModal('signupModal','loginModal')">Sign in</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-overlay hidden" id="paymentModal" onclick="closeModalOnBg(event,'paymentModal')">
+  <div class="modal" style="position:relative;max-width:520px;">
+    <button class="modal-close-btn" onclick="closeModal('paymentModal')">✕</button>
+    <div class="tag tag-gold" style="margin-bottom:12px;">⭐ Upgrade to Pro</div>
+    <h2 class="modal-title" style="font-size:24px;">$9 / month</h2>
+    <p class="modal-sub">Unlock 30+ templates, unlimited AI, and more.</p>
+    <div class="payment-tabs">
+      <button class="payment-tab active" onclick="switchPaymentTab('card')">💳 Card</button>
+      <button class="payment-tab" onclick="switchPaymentTab('bank')">🏦 Bank Transfer</button>
+      <button class="payment-tab" onclick="switchPaymentTab('paypal')">PayPal</button>
+    </div>
+
+    <div class="payment-panel active" id="pay-card">
+      <div class="card-visual">
+        <div style="font-size:12px;opacity:0.6;">CVCraft Pro</div>
+        <div class="card-number">•••• •••• •••• 4242</div>
+        <div class="card-row">
+          <span id="cardNameDisplay">YOUR NAME</span>
+          <span id="cardExpDisplay">MM/YY</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cardholder Name</label>
+        <input class="form-input" id="cardName" placeholder="John Smith" oninput="document.getElementById('cardNameDisplay').textContent=this.value||'YOUR NAME'">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Card Number</label>
+        <input class="form-input" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Expiry</label>
+          <input class="form-input" id="cardExp" placeholder="MM/YY" maxlength="5" oninput="document.getElementById('cardExpDisplay').textContent=this.value||'MM/YY'">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CVC</label>
+          <input class="form-input" placeholder="123" maxlength="3">
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="processPayment()">🔒 Pay $9/month Securely</button>
+      <p style="text-align:center;font-size:12px;color:#aaa;margin-top:12px;">🔒 256-bit SSL encryption. Cancel anytime.</p>
+    </div>
+
+    <div class="payment-panel" id="pay-bank">
+      <div style="background:var(--surface);border-radius:var(--radius);padding:20px;margin-bottom:16px;">
+        <div class="form-label">Bank Transfer Details</div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:14px;">
+            <span style="color:#888;">Bank Name:</span><span style="font-weight:600;">United Bank Limited (UBL)</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;align-items:center;">
+            <span style="color:#888;">IBAN:</span><span style="font-weight:600;font-family:'DM Mono';font-size:13px;letter-spacing:0.05em;">PK94 UNIL 0109 0003 4190 0429</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;">
+            <span style="color:#888;">Reference:</span><span style="font-weight:600;font-family:'DM Mono'">PRO-UPGRADE</span>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#888;line-height:1.6;">After transfer, email your receipt to <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2d4f44414144434a6d4e5b4e5f4c4b595d5f42034e4240">[email&#160;protected]</a></strong> and your account will be upgraded within 24 hours.</p>
+    </div>
+
+    <div class="payment-panel" id="pay-paypal">
+      <div style="text-align:center;padding:40px 0;">
+        <div style="font-size:48px;margin-bottom:16px;">🅿️</div>
+        <p style="margin-bottom:24px;color:#666;">You'll be redirected to PayPal to complete your payment securely.</p>
+        <button class="btn btn-primary btn-lg" onclick="processPayment()" style="background:#0070BA;color:white;box-shadow:none;">
+          Pay with PayPal
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Upgrade Modal -->
+<div class="modal-overlay hidden" id="upgradeModal" onclick="closeModalOnBg(event,'upgradeModal')">
+  <div class="modal" style="position:relative;text-align:center;">
+    <button class="modal-close-btn" onclick="closeModal('upgradeModal')">✕</button>
+    <div style="font-size:60px;margin-bottom:16px;">⭐</div>
+    <h2 class="modal-title">Unlock Premium Templates</h2>
+    <p class="modal-sub">This template is available on the Pro plan. Upgrade for $9/month and get access to all 30+ premium templates, unlimited AI, and more.</p>
+    <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-bottom:12px;" onclick="closeModal('upgradeModal');showModal('paymentModal')">Upgrade to Pro — $9/mo</button>
+    <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="closeModal('upgradeModal')">Maybe Later</button>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer" id="mainFooter">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#" onclick="showPage('home')">
+        <div class="logo-mark"></div>
+        <span class="logo-text">CV<span>Craft</span> Pro</span>
+      </a>
+      <p class="footer-desc">The AI-powered resume builder that helps you land interviews and get hired faster.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Product</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('templates')">Templates</a></li>
+        <li><a href="#" onclick="showPage('builder')">Builder</a></li>
+        <li><a href="#" onclick="showPage('pricing')">Pricing</a></li>
+        <li><a href="#">AI Features</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 CVCraft Pro. All rights reserved.</div>
+    <div style="display:flex;gap:16px;font-size:20px;">
+      <a href="#" style="text-decoration:none;">🐦</a>
+      <a href="#" style="text-decoration:none;">💼</a>
+      <a href="#" style="text-decoration:none;">📘</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ========== STATE ==========
+const state = {
+  currentPage: 'home',
+  currentTemplate: 'classic',
+  accentColor: '#c9a84c',
+  user: null,
+  skills: ['Figma', 'UX Research', 'Prototyping', 'Sketch', 'User Testing', 'Wireframing'],
+  experiences: [
+    { id: 1, title: 'Senior Product Designer', company: 'Airbnb', start: '2021', end: 'Present', desc: 'Led design for core booking flow, increasing conversion by 23%. Managed a team of 4 designers and collaborated with engineering and product teams.', current: true },
+    { id: 2, title: 'Product Designer', company: 'Figma', start: '2018', end: '2021', desc: 'Designed key features for the collaboration platform including real-time commenting and version history.', current: false }
+  ],
+  educations: [
+    { id: 1, degree: 'B.Sc. in Human-Computer Interaction', school: 'Carnegie Mellon University', start: '2014', end: '2018' }
+  ],
+  projects: [],
+  certs: [],
+  languages: [{ id: 1, lang: 'English', level: 'Native' }, { id: 2, lang: 'Mandarin', level: 'Fluent' }]
+};
+
+// ========== PAGE ROUTING ==========
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page)?.classList.add('active');
+  state.currentPage = page;
+  
+  const footer = document.getElementById('mainFooter');
+  footer.style.display = (page === 'builder' || page === 'dashboard') ? 'none' : 'block';
+  
+  if (page === 'builder') { renderPreview(); renderSidePanels(); }
+  if (page === 'templates') { renderAllTemplates(); }
+  window.scrollTo(0, 0);
+}
+
+// ========== TEMPLATE SELECTION ==========
+function selectTemplate(name) {
+  state.currentTemplate = name;
+  document.querySelectorAll('.ts-option').forEach((el, i) => {
+    el.classList.toggle('active', ['classic','modern','creative','tech'][i] === name);
+  });
+  renderPreview();
+}
+
+// ========== SIDEBAR TABS ==========
+function switchTab(tab) {
+  document.querySelectorAll('.sidebar-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sidebar-panel').forEach(p => p.classList.remove('active'));
+  
+  const tabs = ['personal','summary','experience','education','skills','more'];
+  const idx = tabs.indexOf(tab);
+  document.querySelectorAll('.sidebar-tab')[idx]?.classList.add('active');
+  document.getElementById('panel-' + tab)?.classList.add('active');
+}
+
+// ========== CV DATA GETTERS ==========
+function getData() {
+  return {
+    name: document.getElementById('fullName')?.value || 'Your Name',
+    title: document.getElementById('jobTitle')?.value || 'Your Title',
+    email: document.getElementById('email')?.value || '',
+    phone: document.getElementById('phone')?.value || '',
+    city: document.getElementById('city')?.value || '',
+    country: document.getElementById('country')?.value || '',
+    linkedin: document.getElementById('linkedin')?.value || '',
+    website: document.getElementById('website')?.value || '',
+    summary: document.getElementById('summary')?.value || '',
+    hobbies: document.getElementById('hobbies')?.value || '',
+    skills: state.skills,
+    experiences: state.experiences,
+    educations: state.educations,
+    projects: state.projects,
+    certs: state.certs,
+    languages: state.languages,
+    accentColor: state.accentColor
+  };
+}
+
+// ========== RENDER SIDE PANELS ==========
+function renderSidePanels() {
+  renderExperienceList();
+  renderEducationList();
+  renderSkillTags();
+  renderLanguageList();
+}
+
+function renderExperienceList() {
+  const el = document.getElementById('experienceList');
+  if (!el) return;
+  el.innerHTML = state.experiences.map(exp => `
+    <div class="section-item">
+      <div class="section-item-header">
+        <div>
+          <div class="section-item-title">${exp.title}</div>
+          <div class="section-item-sub">${exp.company} · ${exp.start}–${exp.end}</div>
+        </div>
+        <div class="item-actions">
+          <button class="icon-btn danger" onclick="removeExp(${exp.id})">🗑</button>
+        </div>
+      </div>
+      <textarea class="form-textarea" style="min-height:70px;" oninput="updateExpDesc(${exp.id},this.value)">${exp.desc}</textarea>
+    </div>
+  `).join('');
+}
+
+function renderEducationList() {
+  const el = document.getElementById('educationList');
+  if (!el) return;
+  el.innerHTML = state.educations.map(edu => `
+    <div class="section-item">
+      <div class="section-item-header">
+        <div>
+          <div class="section-item-title">${edu.degree}</div>
+          <div class="section-item-sub">${edu.school} · ${edu.start}–${edu.end}</div>
+        </div>
+        <div class="item-actions">
+          <button class="icon-btn danger" onclick="removeEdu(${edu.id})">🗑</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderSkillTags() {
+  const el = document.getElementById('skillTags');
+  if (!el) return;
+  el.innerHTML = state.skills.map((s, i) => `
+    <span class="skill-tag" onclick="removeSkill(${i})">${s} <span class="remove">×</span></span>
+  `).join('');
+}
+
+function renderLanguageList() {
+  const el = document.getElementById('languageList');
+  if (!el) return;
+  el.innerHTML = state.languages.map(l => `
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <input class="form-input" value="${l.lang}" style="flex:1" oninput="updateLang(${l.id},'lang',this.value)">
+      <select class="form-select" style="flex:1" onchange="updateLang(${l.id},'level',this.value)">
+        ${['Native','Fluent','Conversational','Basic'].map(lv => `<option ${lv===l.level?'selected':''}>${lv}</option>`).join('')}
+      </select>
+      <button class="icon-btn danger" onclick="removeLang(${l.id})">×</button>
+    </div>
+  `).join('');
+}
+
+// ========== DATA MUTATIONS ==========
+function addExperience() {
+  const id = Date.now();
+  state.experiences.unshift({ id, title: 'Job Title', company: 'Company', start: '20XX', end: 'Present', desc: '', current: true });
+  renderExperienceList(); renderPreview();
+}
+function removeExp(id) { state.experiences = state.experiences.filter(e => e.id !== id); renderExperienceList(); renderPreview(); }
+function updateExpDesc(id, val) { const e = state.experiences.find(e => e.id === id); if (e) e.desc = val; renderPreview(); }
+function addEducation() {
+  const id = Date.now();
+  state.educations.push({ id, degree: 'Degree', school: 'University', start: '20XX', end: '20XX' });
+  renderEducationList(); renderPreview();
+}
+function removeEdu(id) { state.educations = state.educations.filter(e => e.id !== id); renderEducationList(); renderPreview(); }
+function addSkill() {
+  const inp = document.getElementById('skillInput');
+  if (inp?.value.trim()) { state.skills.push(inp.value.trim()); inp.value = ''; renderSkillTags(); renderPreview(); }
+}
+function removeSkill(i) { state.skills.splice(i, 1); renderSkillTags(); renderPreview(); }
+function handleSkillKeypress(e) { if (e.key === 'Enter') addSkill(); }
+function addLanguage() {
+  state.languages.push({ id: Date.now(), lang: 'Language', level: 'Conversational' });
+  renderLanguageList();
+}
+function removeLang(id) { state.languages = state.languages.filter(l => l.id !== id); renderLanguageList(); renderPreview(); }
+function updateLang(id, key, val) { const l = state.languages.find(l => l.id === id); if (l) l[key] = val; renderPreview(); }
+function addProject() { showToast('Add project feature — connect to backend!', 'info'); }
+function addCert() { showToast('Add certification — connect to backend!', 'info'); }
+function setAccentColor(c) {
+  state.accentColor = c;
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+  event.target.classList.add('active');
+  renderPreview();
+}
+function updatePreview() { renderPreview(); }
+
+// ========== RENDER CV PREVIEW ==========
+function renderPreview() {
+  const d = getData();
+  const el = document.getElementById('cvPreview');
+  if (!el) return;
+  
+  if (state.currentTemplate === 'modern') {
+    el.innerHTML = renderModernTemplate(d);
+  } else {
+    el.innerHTML = renderClassicTemplate(d);
+  }
+}
+
+function renderClassicTemplate(d) {
+  const ac = d.accentColor || '#c9a84c';
+  return `
+    <div class="cv-classic">
+      <div class="cv-header" style="border-bottom-color:${ac}">
+        <div class="cv-full-name">${d.name}</div>
+        <div style="color:${ac};font-size:15px;font-weight:600;margin-top:4px;">${d.title}</div>
+        <div class="cv-contact" style="margin-top:8px;">
+          ${[d.email, d.phone, d.city && d.country ? d.city+', '+d.country : (d.city||d.country), d.website].filter(Boolean).join(' · ')}
+        </div>
+      </div>
+      ${d.summary ? `
+        <div class="cv-section">
+          <div class="cv-section-title" style="border-color:${ac};color:${ac}">Professional Summary</div>
+          <p class="cv-item-desc">${d.summary}</p>
+        </div>` : ''}
+      ${d.experiences.length ? `
+        <div class="cv-section">
+          <div class="cv-section-title" style="border-color:${ac};color:${ac}">Work Experience</div>
+          ${d.experiences.map(e => `
+            <div class="cv-item">
+              <div class="cv-item-header">
+                <span class="cv-item-title">${e.title}</span>
+                <span class="cv-item-date">${e.start} – ${e.end}</span>
+              </div>
+              <div class="cv-item-sub">${e.company}</div>
+              <div class="cv-item-desc">${e.desc}</div>
+            </div>
+          `).join('')}
+        </div>` : ''}
+      ${d.educations.length ? `
+        <div class="cv-section">
+          <div class="cv-section-title" style="border-color:${ac};color:${ac}">Education</div>
+          ${d.educations.map(e => `
+            <div class="cv-item">
+              <div class="cv-item-header">
+                <span class="cv-item-title">${e.degree}</span>
+                <span class="cv-item-date">${e.start} – ${e.end}</span>
+              </div>
+              <div class="cv-item-sub">${e.school}</div>
+            </div>
+          `).join('')}
+        </div>` : ''}
+      ${d.skills.length ? `
+        <div class="cv-section">
+          <div class="cv-section-title" style="border-color:${ac};color:${ac}">Skills</div>
+          <div class="cv-skills-grid">
+            ${d.skills.map(s => `<span class="cv-skill-chip" style="background:${ac}22;border:1px solid ${ac}44">${s}</span>`).join('')}
+          </div>
+        </div>` : ''}
+      ${d.languages.length ? `
+        <div class="cv-section">
+          <div class="cv-section-title" style="border-color:${ac};color:${ac}">Languages</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            ${d.languages.map(l => `<span style="font-size:13px;"><strong>${l.lang}</strong> — ${l.level}</span>`).join('')}
+          </div>
+        </div>` : ''}
+      ${d.hobbies ? `
+        <div class="cv-section">
+          <div class="cv-section-title" style="border-color:${ac};color:${ac}">Interests</div>
+          <p class="cv-item-desc">${d.hobbies}</p>
+        </div>` : ''}
+    </div>
+  `;
+}
+
+function renderModernTemplate(d) {
+  const ac = d.accentColor || '#c9a84c';
+  return `
+    <div class="cv-modern">
+      <div class="cv-sidebar-col">
+        <div class="cv-full-name">${d.name}</div>
+        <div class="cv-title" style="color:${ac}">${d.title}</div>
+        <div class="cv-section-title" style="color:${ac}">Contact</div>
+        ${d.email ? `<div class="cv-contact-item">✉ ${d.email}</div>` : ''}
+        ${d.phone ? `<div class="cv-contact-item">📞 ${d.phone}</div>` : ''}
+        ${d.city ? `<div class="cv-contact-item">📍 ${d.city}, ${d.country}</div>` : ''}
+        ${d.website ? `<div class="cv-contact-item">🔗 ${d.website}</div>` : ''}
+        ${d.skills.length ? `
+          <div class="cv-section-title" style="color:${ac}">Skills</div>
+          ${d.skills.map(s => `
+            <div class="cv-skill-bar">
+              <div class="cv-skill-name">${s}</div>
+              <div class="cv-skill-track"><div class="cv-skill-fill" style="width:${70+Math.random()*30}%;background:${ac}"></div></div>
+            </div>
+          `).join('')}
+        ` : ''}
+        ${d.languages.length ? `
+          <div class="cv-section-title" style="color:${ac}">Languages</div>
+          ${d.languages.map(l => `<div class="cv-contact-item">${l.lang} — ${l.level}</div>`).join('')}
+        ` : ''}
+      </div>
+      <div class="cv-main-col">
+        ${d.summary ? `
+          <div class="main-section">
+            <div class="main-section-title" style="border-color:${ac};color:${ac}22 0 0 0, color:${ac}">Profile</div>
+            <div class="main-section-title" style="color:${ac};border-color:${ac}">Profile</div>
+            <p style="font-size:13px;color:#444;line-height:1.7;">${d.summary}</p>
+          </div>` : ''}
+        ${d.experiences.length ? `
+          <div class="main-section">
+            <div class="main-section-title" style="color:${ac};border-color:${ac}">Experience</div>
+            ${d.experiences.map(e => `
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span class="cv-item-title">${e.title}</span>
+                  <span class="cv-item-date">${e.start}–${e.end}</span>
+                </div>
+                <div class="cv-item-sub" style="color:${ac}">${e.company}</div>
+                <div class="cv-item-desc">${e.desc}</div>
+              </div>
+            `).join('')}
+          </div>` : ''}
+        ${d.educations.length ? `
+          <div class="main-section">
+            <div class="main-section-title" style="color:${ac};border-color:${ac}">Education</div>
+            ${d.educations.map(e => `
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span class="cv-item-title">${e.degree}</span>
+                  <span class="cv-item-date">${e.start}–${e.end}</span>
+                </div>
+                <div class="cv-item-sub" style="color:${ac}">${e.school}</div>
+              </div>
+            `).join('')}
+          </div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+// ========== ALL TEMPLATES PAGE ==========
+function renderAllTemplates() {
+  const el = document.getElementById('allTemplates');
+  if (!el) return;
+  const templates = [
+    { name: 'Classic', desc: 'Timeless & professional', style: 'classic', free: true },
+    { name: 'Modern', desc: 'Bold sidebar design', style: 'modern', free: true },
+    { name: 'Creative', desc: 'Stand out visually', style: 'creative', free: false },
+    { name: 'Executive', desc: 'C-suite ready', style: 'executive', free: false },
+    { name: 'Tech', desc: 'Developer focused', style: 'tech', free: false },
+    { name: 'Minimal', desc: 'Clean & simple', style: 'minimal', free: false },
+  ];
+  el.innerHTML = templates.map(t => `
+    <div class="template-card" onclick="${t.free ? `selectTemplate('${t.style}'); showPage('builder')` : `showModal('upgradeModal')`}">
+      <div class="template-preview ${t.style}">
+        ${!t.free ? `<span class="template-premium">PRO</span>` : ''}
+        <div class="tp-inner">
+          <div class="tp-name-block">
+            <div class="tp-name">${t.style==='tech'?'<span style="color:var(--gold)">':''} Sample Name ${t.style==='tech'?'</span>':''}</div>
+            <div class="tp-role">Job Title</div>
+          </div>
+          <div class="tp-line" style="width:100%"></div>
+          <div class="tp-line tp-line-sm"></div>
+          <div class="tp-line" style="width:75%"></div>
+        </div>
+      </div>
+      <div class="template-info">
+        <div class="template-name">${t.name} ${!t.free ? `<span class="tag tag-gold" style="font-size:10px;padding:2px 8px;">PRO</span>` : ''}</div>
+        <div class="template-desc">${t.desc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ========== AI PANEL ==========
+const aiPrompts = {
+  summary: {
+    title: '✨ AI Summary Generator',
+    options: [
+      'Write a professional summary for me',
+      'Make my summary more impactful',
+      'Optimize for ATS keywords',
+      'Write a creative summary'
+    ]
+  },
+  experience: {
+    title: '✨ AI Experience Enhancer',
+    options: [
+      'Add strong action verbs',
+      'Quantify my achievements',
+      'Make bullets more impactful',
+      'Add industry keywords'
+    ]
+  },
+  skills: {
+    title: '✨ AI Skill Suggestions',
+    options: [
+      'Suggest skills for Product Design',
+      'Suggest skills for Software Engineering',
+      'Suggest skills for Marketing',
+      'Suggest in-demand 2025 skills'
+    ]
+  },
+  general: {
+    title: '✨ AI CV Assistant',
+    options: [
+      'Write a cover letter',
+      'Review my entire CV',
+      'Suggest improvements',
+      'Check ATS compatibility'
+    ]
+  }
+};
+
+const aiResponses = {
+  'Write a professional summary for me': `Results-driven professional with proven expertise in delivering impactful solutions across complex environments. Adept at collaborating with cross-functional teams and translating business requirements into exceptional outcomes. Known for innovative problem-solving and a data-driven approach to decision-making.`,
+  'Make my summary more impactful': `Award-winning professional with 8+ years of transforming complex challenges into strategic opportunities. Recognized for driving 30%+ improvements in key metrics through human-centered methodologies. Passionate about building products that delight users and exceed business objectives.`,
+  'Optimize for ATS keywords': `Experienced professional specializing in [industry keywords]. Proficient in project management, stakeholder engagement, and agile methodologies. Track record of delivering projects on-time and within budget. Strong analytical skills with expertise in data-driven decision making and cross-functional team leadership.`,
+  'Write a creative summary': `I don't just build products — I build experiences that people talk about. With 8 years turning "that sounds impossible" into "how did they do that?", I bring equal parts creativity and rigor to every challenge. Currently seeking my next opportunity to create something remarkable.`,
+  'Add strong action verbs': `• Spearheaded redesign of core user flow, boosting conversion by 23%\n• Orchestrated cross-functional team of 12 to deliver $2M product launch\n• Championed user research initiatives, reducing churn by 18%\n• Pioneered new design system adopted across 5 product teams`,
+  'Quantify my achievements': `Try adding specific numbers to your bullet points:\n• "Increased conversion rate by X%"\n• "Reduced load time from Xs to Ys"\n• "Managed team of X people"\n• "Delivered project $Xk under budget"\n• "Grew user base by X% in 6 months"`,
+  'Suggest skills for Product Design': `🎨 Design Skills: Figma, Sketch, Adobe XD, InVision, Framer\n🔬 Research: User Interviews, Usability Testing, A/B Testing, Analytics\n🧠 Methodology: Design Thinking, Jobs-to-be-Done, Agile/Scrum\n📊 Data: Amplitude, Mixpanel, Google Analytics\n🤝 Soft Skills: Stakeholder Management, Presentation, Storytelling`,
+  'Suggest skills for Software Engineering': `💻 Languages: Python, JavaScript, TypeScript, Go, Rust\n🚀 Frameworks: React, Next.js, Node.js, FastAPI, Django\n☁️ Cloud: AWS, GCP, Docker, Kubernetes, Terraform\n🗄️ Databases: PostgreSQL, MongoDB, Redis, Elasticsearch\n🔧 Tools: Git, CI/CD, Jest, Playwright`,
+  'Write a cover letter': `Dear Hiring Manager,\n\nI am writing to express my strong interest in the [Position] role at [Company]. With [X] years of experience in [field], I have consistently delivered results that drive business growth and user satisfaction.\n\nIn my current role at [Company], I have [key achievement with metrics]. I am particularly drawn to [Company] because of your commitment to [company value/mission].\n\nI would welcome the opportunity to discuss how my background in [key skills] could contribute to your team's success.\n\nBest regards,\n[Your Name]`,
+  'default': `I've analyzed your CV and here are my top suggestions:\n\n1. ✅ Add quantified achievements (numbers, percentages)\n2. ✅ Use stronger action verbs at the start of bullets\n3. ✅ Tailor your summary to the specific job\n4. ✅ Include relevant keywords from job descriptions\n5. ✅ Keep each bullet to 1-2 lines maximum\n\nWould you like me to help with any specific section?`
+};
+
+function openAIPanel(context) {
+  const panel = document.getElementById('aiPanel');
+  const options = document.getElementById('aiOptions');
+  const content = document.getElementById('aiContent');
+  
+  const ctx = aiPrompts[context] || aiPrompts.general;
+  options.innerHTML = ctx.options.map(o => `
+    <button class="ai-option-btn" onclick="getAISuggestion('${o.replace(/'/g,"\\'")}')">✨ ${o}</button>
+  `).join('');
+  content.innerHTML = '';
+  panel.classList.add('open');
+}
+
+function closeAIPanel() {
+  document.getElementById('aiPanel')?.classList.remove('open');
+}
+
+function getAISuggestion(prompt) {
+  const content = document.getElementById('aiContent');
+  const typing = document.getElementById('aiTyping');
+  
+  content.innerHTML = '';
+  typing.classList.remove('hidden');
+  
+  setTimeout(() => {
+    typing.classList.add('hidden');
+    const response = aiResponses[prompt] || aiResponses['default'];
+    content.innerHTML = `
+      <div class="ai-response">${response}</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="applyAISuggestion(\`${response.replace(/`/g,'\\`')}\`)">✓ Apply</button>
+        <button class="btn btn-outline btn-sm" onclick="getAISuggestion('${prompt.replace(/'/g,"\\'")}')">↺ Regenerate</button>
+      </div>
+    `;
+  }, 1800);
+}
+
+function applyAISuggestion(text) {
+  const summaryEl = document.getElementById('summary');
+  if (summaryEl && document.getElementById('panel-summary')?.classList.contains('active')) {
+    summaryEl.value = text;
+    renderPreview();
+    showToast('AI suggestion applied! ✨', 'success');
+  } else {
+    showToast('✨ Content copied! Paste it where needed.', 'success');
+    navigator.clipboard?.writeText(text);
+  }
+  closeAIPanel();
+}
+
+// ========== MODALS ==========
+function showModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+function closeModalOnBg(e, id) { if (e.target.classList.contains('modal-overlay')) closeModal(id); }
+function switchModal(close, open) { closeModal(close); showModal(open); }
+
+// ========== AUTH ==========
+function handleLogin() {
+  const email = document.getElementById('loginEmail')?.value;
+  if (!email) { showToast('Please enter your email', 'error'); return; }
+  state.user = { name: email.split('@')[0], email };
+  closeModal('loginModal');
+  updateAuthUI();
+  showToast('Welcome back! 👋', 'success');
+  showPage('dashboard');
+}
+
+function handleSignup() {
+  const first = document.getElementById('signupFirst')?.value;
+  const email = document.getElementById('signupEmail')?.value;
+  if (!first || !email) { showToast('Please fill all fields', 'error'); return; }
+  state.user = { name: first + ' ' + (document.getElementById('signupLast')?.value || ''), email };
+  closeModal('signupModal');
+  updateAuthUI();
+  showToast('Account created! Welcome to CVCraft Pro 🎉', 'success');
+  showPage('dashboard');
+}
+
+function updateAuthUI() {
+  if (state.user) {
+    const nav = document.querySelector('.nav-actions');
+    if (nav) {
+      nav.innerHTML = `
+        <span style="font-size:14px;font-weight:500;">${state.user.name}</span>
+        <button class="btn btn-primary btn-sm" onclick="showPage('dashboard')">Dashboard</button>
+      `;
+    }
+    const avatar = document.getElementById('dashAvatar');
+    const nameEl = document.getElementById('dashName');
+    if (avatar) avatar.textContent = state.user.name[0].toUpperCase();
+    if (nameEl) nameEl.textContent = state.user.name;
+  }
+}
+
+function logout() {
+  state.user = null;
+  const nav = document.querySelector('.nav-actions');
+  if (nav) {
+    nav.innerHTML = `
+      <button class="btn btn-outline btn-sm" onclick="showModal('loginModal')">Sign In</button>
+      <button class="btn btn-primary btn-sm" onclick="showModal('signupModal')">Get Started</button>
+    `;
+  }
+  showPage('home');
+  showToast('Signed out successfully', 'info');
+}
+
+// ========== PAYMENT ==========
+function switchPaymentTab(tab) {
+  document.querySelectorAll('.payment-tab').forEach((t, i) => {
+    t.classList.toggle('active', ['card','bank','paypal'][i] === tab);
+  });
+  document.querySelectorAll('.payment-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('pay-' + tab)?.classList.add('active');
+}
+
+function formatCard(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,16);
+  input.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+function processPayment() {
+  closeModal('paymentModal');
+  showToast('Processing payment...', 'info');
+  setTimeout(() => {
+    showToast('🎉 Welcome to Pro! All premium features unlocked.', 'success');
+  }, 2000);
+}
+
+// ========== DOWNLOAD ==========
+function downloadPDF() {
+  showToast('📄 Preparing your PDF...', 'info');
+  setTimeout(() => {
+    const printWindow = window.open('', '_blank');
+    const d = getData();
+    const content = state.currentTemplate === 'modern' ? renderModernTemplate(d) : renderClassicTemplate(d);
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>${d.name} - CV</title>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+        <style>
+          * { margin:0; padding:0; box-sizing:border-box; }
+          body { font-family:'DM Sans',sans-serif; }
+          :root {
+            --ink:#0d0d0d; --surface:#f8f6f1; --surface-2:#eeeae0; --gold:#c9a84c;
+            --gold-dark:#8a6f2e; --teal:#2a6b6b; --teal-light:#3d9b9b;
+          }
+          ${document.querySelector('style').textContent}
+          @page { margin: 0; size: A4; }
+          @media print { body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+        </style>
+      </head>
+      <body>${content}</body>
+      </html>
+    `);
+    printWindow.document.close();
+    setTimeout(() => { printWindow.print(); }, 500);
+    showToast('✅ PDF ready to save!', 'success');
+  }, 1500);
+}
+
+function downloadWord() {
+  const d = getData();
+  showToast('📝 Preparing Word document...', 'info');
+  
+  const content = `
+CV - ${d.name}
+
+${d.name}
+${d.title}
+${[d.email, d.phone, d.city + ', ' + d.country].filter(Boolean).join(' | ')}
+
+PROFESSIONAL SUMMARY
+${d.summary}
+
+WORK EXPERIENCE
+${d.experiences.map(e => `
+${e.title} | ${e.company} | ${e.start} – ${e.end}
+${e.desc}
+`).join('\n')}
+
+EDUCATION
+${d.educations.map(e => `${e.degree} | ${e.school} | ${e.start} – ${e.end}`).join('\n')}
+
+SKILLS
+${d.skills.join(' • ')}
+
+LANGUAGES
+${d.languages.map(l => `${l.lang}: ${l.level}`).join(' | ')}
+  `.trim();
+
+  const blob = new Blob([content], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `${d.name.replace(/\s+/g,'_')}_CV.doc`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast('✅ Word document downloaded!', 'success');
+}
+
+function saveCV() {
+  if (!state.user) { showModal('loginModal'); return; }
+  showToast('💾 CV saved to your account!', 'success');
+}
+
+// ========== TOAST ==========
+function showToast(msg, type = 'info') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type === 'success' ? 'success' : type === 'error' ? 'error' : ''}`;
+  t.innerHTML = msg;
+  c.appendChild(t);
+  setTimeout(() => { t.style.animation = 'none'; t.style.opacity = '0'; t.style.transform = 'translateX(100%)'; t.style.transition = 'all 0.3s'; setTimeout(() => t.remove(), 300); }, 3500);
+}
+
+// ========== MOBILE MENU ==========
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  if (links) {
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '70px';
+    links.style.left = '0'; links.style.right = '0';
+    links.style.background = 'var(--surface)';
+    links.style.padding = '20px';
+    links.style.boxShadow = '0 8px 32px rgb
